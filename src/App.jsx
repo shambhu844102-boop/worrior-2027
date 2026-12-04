@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Activity, BookOpen, CalendarDays, CheckSquare, ChevronRight, Clock, FileText,
-  FolderOpen, Home, LogOut, Menu, MessageCircle, Plus, Send, Settings,
+  FolderOpen, FlaskConical, Home, LogOut, Menu, MessageCircle, Plus, Send, Settings,
   ShieldCheck, Users, Video, X, Paperclip, Download, Search, Hash, LockKeyhole, Pencil, Trash2,Megaphone, Trophy, Flame, Zap, Award,
 } from "lucide-react";
 import { supabase, supabaseReady } from "./supabase";
@@ -13,7 +13,7 @@ import ProgressHub from "./ProgressHub";
 
 const nav = [
   ["Overview", Home], ["Messages", MessageCircle], ["Live room", Video],
-  ["Study materials", FolderOpen], ["Assignments", CheckSquare],
+  ["Study materials", FolderOpen], ["Chemistry Hub", FlaskConical], ["Assignments", CheckSquare],
   ["Study Timer", Clock], ["Members", Users], ["Schedule", CalendarDays],["Announcements", Megaphone], ["Progress & Rewards", Trophy],
 ];
 
@@ -118,6 +118,7 @@ export default function App() {
         {page === "Announcements" && <AnnouncementPage profile={profile} />}
         {page === "Live room" && <LiveRoom profile={profile} />}
         {page === "Study materials" && <Materials profile={profile} />}
+        {page === "Chemistry Hub" && <ChemistryHub />}
         {page === "Assignments" && <Assignments profile={profile} />}
         {page === "Study Timer" && <StudyTimer profile={profile} />}
         {page === "Progress & Rewards" && <ProgressHub profile={profile} />}
@@ -287,7 +288,7 @@ function Overview({ profile, setPage }) {
 
     <DailyIntentions profile={profile} setPage={setPage} />
     <ProgressSnapshot data={gamification} setPage={setPage} />
-    <div className="content-grid"><section className="panel"><div className="panel-head"><div><h3>Recent conversations</h3><p className="muted">Latest updates from your group</p></div><button className="text-btn" onClick={() => setPage("Messages")}>View chat <ChevronRight size={14} /></button></div>{recent.length ? recent.map(x => <div className="recent-row" key={x.id}><div className="avatar">{initials(x.profiles?.full_name)}</div><div className="recent-copy"><b>{x.profiles?.full_name || "Member"}</b><p>{x.content}</p></div><small>{prettyDate(x.created_at)}</small></div>) : <Empty text="No messages yet. Start the conversation with your team." />}</section><section className="panel quick-panel"><div className="panel-head"><div><h3>Quick access</h3><p className="muted">Jump back into your work</p></div></div>{[["Messages", MessageCircle, "Discuss a topic"], ["Study materials", FolderOpen, "Find shared notes"], ["Assignments", CheckSquare, "Check group tasks"], ["Members", Users, "Meet your teammates"]].map(([n, I, d]) => <button className="quick-link" key={n} onClick={() => setPage(n)}><span className="quick-icon"><I size={18} /></span><span><b>{n}</b><small>{d}</small></span><ChevronRight size={16} /></button>)}</section></div>
+    <div className="content-grid"><section className="panel"><div className="panel-head"><div><h3>Recent conversations</h3><p className="muted">Latest updates from your group</p></div><button className="text-btn" onClick={() => setPage("Messages")}>View chat <ChevronRight size={14} /></button></div>{recent.length ? recent.map(x => <div className="recent-row" key={x.id}><div className="avatar">{initials(x.profiles?.full_name)}</div><div className="recent-copy"><b>{x.profiles?.full_name || "Member"}</b><p>{x.content}</p></div><small>{prettyDate(x.created_at)}</small></div>) : <Empty text="No messages yet. Start the conversation with your team." />}</section><section className="panel quick-panel"><div className="panel-head"><div><h3>Quick access</h3><p className="muted">Jump back into your work</p></div></div>{[["Messages", MessageCircle, "Discuss a topic"], ["Study materials", FolderOpen, "Find shared notes"], ["Chemistry Hub", FlaskConical, "Revise formulas and colours"], ["Assignments", CheckSquare, "Check group tasks"], ["Members", Users, "Meet your teammates"]].map(([n, I, d]) => <button className="quick-link" key={n} onClick={() => setPage(n)}><span className="quick-icon"><I size={18} /></span><span><b>{n}</b><small>{d}</small></span><ChevronRight size={16} /></button>)}</section></div>
   </>;
 }
 function ProgressSnapshot({ data, setPage }) {
@@ -1791,6 +1792,27 @@ function AdminPanel({ profile }) {
         </section>
 
       </div>
+    </>
+  );
+}
+
+function ChemistryHub() {
+  return (
+    <>
+      <PageHeading
+        eyebrow="CBSE CLASS 10 · NCERT REVISION"
+        title="Chemistry Study Hub"
+        description="Chapter 1, 2 and 3 — formulae, salts, colours, ores and important reactions."
+        action={<a className="btn primary" href="/chemistry-handbook.html" target="_blank" rel="noreferrer"><Download size={16} /> Open full page</a>}
+      />
+      <section className="panel" style={{ padding: 10, overflow: "hidden" }}>
+        <iframe
+          title="WORRIOR 2027 Chemistry Study Hub"
+          src="/chemistry-handbook.html"
+          loading="lazy"
+          style={{ display: "block", width: "100%", height: "calc(100vh - 205px)", minHeight: 680, border: 0, borderRadius: 9, background: "#10131b" }}
+        />
+      </section>
     </>
   );
 }
